@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Tanu ❤️</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#0f172a,#1e293b);
+color:white;
+display:flex;
+align-items:center;
+justify-content:center;
+height:100vh;
+overflow:hidden;
+}
+
+.container{
+text-align:center;
+max-width:650px;
+padding:20px;
+}
+
+#name{
+font-size:40px;
+margin-bottom:10px;
+}
+
+#countdown{
+font-size:32px;
+margin:20px 0;
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:30px;
+background:#ff4d6d;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+.message{
+margin-top:20px;
+font-size:26px;
+display:none;
+}
+
+.line{
+margin-top:12px;
+opacity:0;
+transition:1.5s;
+}
+
+.slideshow{
+display:none;
+margin-top:25px;
+}
+
+.slideshow img{
+width:230px;
+border-radius:18px;
+box-shadow:0 10px 30px rgba(0,0,0,0.6);
+}
+
+.spotify{
+display:none;
+margin-top:35px;
+opacity:0;
+transform:scale(0.8);
+transition:2s;
+}
+
+.spotify.show{
+opacity:1;
+transform:scale(1);
+}
+
+.heart{
+position:absolute;
+color:#ff4d6d;
+font-size:20px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);opacity:0}
+50%{opacity:1}
+100%{transform:translateY(-10vh);opacity:0}
+}
+
+#intro{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:black;
+color:white;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:28px;
+flex-direction:column;
+z-index:9999;
+transition:opacity 2s;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="intro">
+<div id="introText">Some stories never really end...</div>
+</div>
+
+<div class="container">
+
+<div id="name"></div>
+
+<p>This is something I made just for you...</p>
+
+<div id="countdown">10</div>
+
+<button onclick="startCountdown()">Start</button>
+
+<div class="message" id="message">
+I Love You Tanu ❤️
+</div>
+
+<div id="lines">
+
+<div class="line">You just smile... and everything feels okay.</div>
+
+<div class="line">Even when things get difficult, I'm still here.</div>
+
+<div class="line">I may not be perfect, but my feelings are real.</div>
+
+<div class="line">No matter what happens, I wish you happiness.</div>
+
+<div class="line">And if someday you look back...</div>
+
+<div class="line">Just remember someone truly loved you.</div>
+
+</div>
+
+<div class="slideshow" id="slideshow">
+
+<p>Our memories 📸</p>
+
+<img id="slide" src="photo1.jpg">
+
+</div>
+
+<div class="spotify" id="spotify">
+
+<p>Our song 🎵</p>
+
+<iframe style="border-radius:12px"
+src="https://open.spotify.com/embed/track/1f2X3X0x1bG9K0s8AjtKoa"
+width="100%"
+height="180"
+frameborder="0"
+allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+</iframe>
+
+</div>
+
+</div>
+
+<script>
+
+const text="Tanu ❤️";
+let index=0;
+
+function typeName(){
+if(index<text.length){
+document.getElementById("name").innerHTML+=text.charAt(index);
+index++;
+setTimeout(typeName,150);
+}
+}
+
+typeName();
+
+function startCountdown(){
+
+let count=10;
+
+let el=document.getElementById("countdown");
+let msg=document.getElementById("message");
+let lines=document.querySelectorAll(".line");
+let slideshow=document.getElementById("slideshow");
+let song=document.getElementById("spotify");
+
+let interval=setInterval(()=>{
+
+count--;
+el.innerHTML=count;
+
+if(count===0){
+
+clearInterval(interval);
+
+el.style.display="none";
+msg.style.display="block";
+
+showLines(lines,slideshow,song);
+
+createHearts();
+
+}
+
+},1000);
+
+}
+
+function showLines(lines,slideshow,song){
+
+let i=0;
+
+let reveal=setInterval(()=>{
+
+if(i<lines.length){
+
+lines[i].style.opacity=1;
+i++;
+
+}else{
+
+clearInterval(reveal);
+
+slideshow.style.display="block";
+
+startSlideshow();
+
+setTimeout(()=>{
+
+song.style.display="block";
+
+setTimeout(()=>{
+song.classList.add("show")
+},100);
+
+},5000);
+
+}
+
+},2000);
+
+}
+
+let photos=["photo1.jpg","photo2.jpg","photo3.jpg"];
+let slideIndex=0;
+
+function startSlideshow(){
+
+setInterval(()=>{
+
+slideIndex=(slideIndex+1)%photos.length;
+
+document.getElementById("slide").src=photos[slideIndex];
+
+},2500);
+
+}
+
+function createHearts(){
+
+setInterval(()=>{
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove()
+},6000);
+
+},500);
+
+}
+
+setTimeout(()=>{
+document.getElementById("introText").innerHTML="Some songs are memories..."
+},2500)
+
+setTimeout(()=>{
+document.getElementById("introText").innerHTML="And some memories are you."
+},5000)
+
+setTimeout(()=>{
+document.getElementById("intro").style.opacity="0"
+setTimeout(()=>{
+document.getElementById("intro").style.display="none"
+},2000)
+},7500)
+
+</script>
+
+</body>
+</html>
